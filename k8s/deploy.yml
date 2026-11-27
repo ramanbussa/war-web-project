@@ -1,4 +1,3 @@
-
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -42,6 +41,7 @@ spec:
             periodSeconds: 20
 
 ---
+# ClusterIP Service - Internal cluster access
 apiVersion: v1
 kind: Service
 metadata:
@@ -57,6 +57,7 @@ spec:
   type: ClusterIP
 
 ---
+# NodePort Service - External access through node port
 apiVersion: v1
 kind: Service
 metadata:
@@ -73,6 +74,7 @@ spec:
   type: NodePort
 
 ---
+# LoadBalancer Service - External access
 apiVersion: v1
 kind: Service
 metadata:
@@ -88,6 +90,7 @@ spec:
   type: LoadBalancer
 
 ---
+# Ingress Resource - Host-based HTTP routing
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
