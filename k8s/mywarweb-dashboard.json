@@ -1,0 +1,63 @@
+{
+  "dashboard": {
+    "id": null,
+    "uid": "mywarweb-monitoring",
+    "title": "MyWarWeb Application Monitoring",
+    "tags": ["kubernetes","mywarweb","application"],
+    "timezone": "browser",
+    "schemaVersion": 41,
+    "version": 0,
+    "refresh": "15s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Desired Replicas",
+        "type": "stat",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":0,"y":0,"w":6,"h":5},
+        "targets": [{"expr":"kube_deployment_spec_replicas{namespace=\"dev\",deployment=\"mywarweb-deployment\"}","refId":"A"}]
+      },
+      {
+        "id": 2,
+        "title": "Available Replicas",
+        "type": "stat",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":6,"y":0,"w":6,"h":5},
+        "targets": [{"expr":"kube_deployment_status_replicas_available{namespace=\"dev\",deployment=\"mywarweb-deployment\"}","refId":"A"}]
+      },
+      {
+        "id": 3,
+        "title": "Total Application Pods",
+        "type": "stat",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":12,"y":0,"w":6,"h":5},
+        "targets": [{"expr":"count(kube_pod_info{namespace=\"dev\",pod=~\"mywarweb-deployment-.*\"})","refId":"A"}]
+      },
+      {
+        "id": 4,
+        "title": "Running Application Pods",
+        "type": "stat",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":18,"y":0,"w":6,"h":5},
+        "targets": [{"expr":"sum(kube_pod_status_phase{namespace=\"dev\",pod=~\"mywarweb-deployment-.*\",phase=\"Running\"})","refId":"A"}]
+      },
+      {
+        "id": 5,
+        "title": "Container Restarts - Last Hour",
+        "type": "stat",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":0,"y":5,"w":12,"h":7},
+        "targets": [{"expr":"sum(increase(kube_pod_container_status_restarts_total{namespace=\"dev\",pod=~\"mywarweb-deployment-.*\"}[1h]))","refId":"A"}]
+      },
+      {
+        "id": 6,
+        "title": "MyWarWeb Pod Status",
+        "type": "timeseries",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":12,"y":5,"w":12,"h":7},
+        "targets": [{"expr":"kube_pod_status_phase{namespace=\"dev\",pod=~\"mywarweb-deployment-.*\"}","legendFormat":"{{pod}} - {{phase}}","refId":"A"}]
+      }
+    ]
+  },
+  "overwrite": true
+}

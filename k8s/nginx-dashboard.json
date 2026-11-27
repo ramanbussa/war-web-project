@@ -1,0 +1,55 @@
+{
+  "dashboard": {
+    "id": null,
+    "uid": "nginx-application-monitoring",
+    "title": "Nginx Application Monitoring",
+    "tags": ["nginx","application"],
+    "timezone": "browser",
+    "schemaVersion": 41,
+    "version": 0,
+    "refresh": "15s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Desired Replicas",
+        "type": "stat",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":0,"y":0,"w":6,"h":5},
+        "targets": [{"expr":"kube_deployment_spec_replicas{namespace=\"default\",deployment=\"nginx\"}","refId":"A"}]
+      },
+      {
+        "id": 2,
+        "title": "Available Replicas",
+        "type": "stat",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":6,"y":0,"w":6,"h":5},
+        "targets": [{"expr":"kube_deployment_status_replicas_available{namespace=\"default\",deployment=\"nginx\"}","refId":"A"}]
+      },
+      {
+        "id": 3,
+        "title": "Nginx Pod Count",
+        "type": "stat",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":12,"y":0,"w":6,"h":5},
+        "targets": [{"expr":"count(kube_pod_info{namespace=\"default\",pod=~\"nginx-.*\"})","refId":"A"}]
+      },
+      {
+        "id": 4,
+        "title": "Nginx Pod Status",
+        "type": "timeseries",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":0,"y":5,"w":12,"h":8},
+        "targets": [{"expr":"kube_pod_status_phase{namespace=\"default\",pod=~\"nginx-.*\"}","legendFormat":"{{pod}} - {{phase}}","refId":"A"}]
+      },
+      {
+        "id": 5,
+        "title": "Nginx Container Restarts",
+        "type": "timeseries",
+        "datasource": {"type":"prometheus","uid":"PBFA97CFB590B2093"},
+        "gridPos": {"x":12,"y":5,"w":12,"h":8},
+        "targets": [{"expr":"kube_pod_container_status_restarts_total{namespace=\"default\",pod=~\"nginx-.*\"}","legendFormat":"{{pod}}","refId":"A"}]
+      }
+    ]
+  },
+  "overwrite": true
+}
