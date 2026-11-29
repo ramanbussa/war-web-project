@@ -1,0 +1,5 @@
+aws_region    = "ap-south-1"
+ami_id        = "REPLACE_WITH_VALID_AMI_ID"
+instance_type = "t2.micro"
+key_name      = "devops-key"
+instance_name = "DevOps-Terraform-EC2"

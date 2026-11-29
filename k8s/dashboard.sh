@@ -1,4 +1,3 @@
-```bash
 #!/bin/bash
 
 # ==========================================
@@ -6,14 +5,24 @@
 # Kubernetes + Nginx + MyWarWeb
 # ==========================================
 
-GRAFANA="http://localhost:3001"
-USER="admin"
-PASS="admin123"
+GRAFANA="${GRAFANA:-}"
+USER="${GRAFANA_USER:-admin}"
+PASS="${GRAFANA_PASSWORD:-admin123}"
+
+if [ -z "$GRAFANA" ]; then
+    if curl -fsS "http://localhost:3001/api/health" >/dev/null 2>&1; then
+        GRAFANA="http://localhost:3001"
+    elif curl -fsS "http://localhost:3002/api/health" >/dev/null 2>&1; then
+        GRAFANA="http://localhost:3002"
+    else
+        GRAFANA="http://localhost:3001"
+    fi
+fi
 
 echo "Checking Grafana..."
 
 if ! curl -fsS "$GRAFANA/api/health" >/dev/null; then
-    echo "ERROR: Grafana is not reachable."
+    echo "ERROR: Grafana is not reachable at $GRAFANA"
     echo "Run: kubectl port-forward svc/grafana-service 3001:3000 -n monitoring"
     exit 1
 fi
@@ -257,4 +266,3 @@ echo "=========================================="
 echo "Kubernetes: $GRAFANA/d/kubernetes-lab-overview"
 echo "Nginx:      $GRAFANA/d/nginx-application-monitoring"
 echo "MyWarWeb:   $GRAFANA/d/mywarweb-monitoring"
-```
